@@ -40,6 +40,31 @@ class NiaNodeMenu:
         self.nia_stok = stok
         self.nia_next = None      # pointer ke node berikutnya (melingkar)
 
+
+class NiaKatalogMenu:
+    """Circular Singly Linked List: node terakhir -> head."""
+
+    def __init__(self):
+        self.nia_head = None
+        self.nia_jumlah = 0
+
+    # -- menambah node baru di posisi paling belakang, lalu disambung ke head --
+    def nia_tambah_menu(self, kode, nama, kategori, harga, stok):
+        node_baru = NiaNodeMenu(kode, nama, kategori, harga, stok)
+
+        if self.nia_head is None:
+            self.nia_head = node_baru
+            node_baru.nia_next = self.nia_head     # menunjuk dirinya sendiri
+        else:
+            node_akhir = self.nia_head
+            while node_akhir.nia_next != self.nia_head:
+                node_akhir = node_akhir.nia_next
+            node_akhir.nia_next = node_baru
+            node_baru.nia_next = self.nia_head     # menutup lingkaran
+
+        self.nia_jumlah = self.nia_jumlah + 1
+        return node_baru
+
 # ============================================================================
 #  MODUL 2 - SUCI RAMADANI (246270009)
 #  ANTREAN DAPUR BERBASIS PRIORITY QUEUE MANUAL (pointer head & tail)
