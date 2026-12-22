@@ -65,6 +65,92 @@ class NiaKatalogMenu:
         self.nia_jumlah = self.nia_jumlah + 1
         return node_baru
 
+def nia_cari_menu(self, kode):
+        if self.nia_head is None:
+            return None
+
+        node_jalan = self.nia_head
+        while True:
+            if node_jalan.nia_kode == kode:
+                return node_jalan
+            node_jalan = node_jalan.nia_next
+            if node_jalan == self.nia_head:        # sudah kembali ke awal
+                break
+        return None
+
+    # -- menghitung jumlah node aktif dengan menyusuri lingkaran --
+    def nia_hitung_node(self):
+        if self.nia_head is None:
+            return 0
+        total = 0
+        node_jalan = self.nia_head
+        while True:
+            total = total + 1
+            node_jalan = node_jalan.nia_next
+            if node_jalan == self.nia_head:
+                break
+        return total
+
+    # -- mengembalikan seluruh node sebagai array sementara (bahan sorting) --
+    def nia_ambil_semua_node(self):
+        kumpulan = []
+        if self.nia_head is None:
+            return kumpulan
+        node_jalan = self.nia_head
+        while True:
+            kumpulan = kumpulan + [node_jalan]
+            node_jalan = node_jalan.nia_next
+            if node_jalan == self.nia_head:
+                break
+        return kumpulan
+
+    # -- menampilkan katalog mengikuti urutan pointer saat ini --
+    def nia_tampilkan_katalog(self, judul="KATALOG MENU WARKOP WALIKOTA"):
+        print("")
+        print("=" * 72)
+        print(" " + judul)
+        print("=" * 72)
+        if self.nia_head is None:
+            print(" (katalog masih kosong)")
+            print("=" * 72)
+            return
+
+        print(" KODE | NAMA MENU                 | KATEGORI | HARGA      | STOK")
+        print("-" * 72)
+        node_jalan = self.nia_head
+        while True:
+            baris = " " + str(node_jalan.nia_kode).ljust(4)
+            baris = baris + " | " + str(node_jalan.nia_nama).ljust(25)
+            baris = baris + " | " + str(node_jalan.nia_kategori).ljust(8)
+            baris = baris + " | " + khaidir_format_rupiah(node_jalan.nia_harga).ljust(10)
+            baris = baris + " | " + str(node_jalan.nia_stok) + " porsi"
+            print(baris)
+            node_jalan = node_jalan.nia_next
+            if node_jalan == self.nia_head:
+                break
+        print("-" * 72)
+        print(" Total node aktif : " + str(self.nia_hitung_node()) + " menu")
+        print(" Bukti circular   : node terakhir -> " + str(self.nia_head.nia_nama))
+        print("=" * 72)
+
+    # -- pengurangan stok real-time ketika pesanan masuk --
+    def nia_kurangi_stok(self, kode, jumlah):
+        node_menu = self.nia_cari_menu(kode)
+        if node_menu is None:
+            return False
+        if node_menu.nia_stok < jumlah:
+            return False
+        node_menu.nia_stok = node_menu.nia_stok - jumlah
+        return True
+
+    # -- pengembalian stok ketika item dibatalkan lewat fitur Undo (Modul 3) --
+    def nia_kembalikan_stok(self, kode, jumlah):
+        node_menu = self.nia_cari_menu(kode)
+        if node_menu is None:
+            return False
+        node_menu.nia_stok = node_menu.nia_stok + jumlah
+        return True
+
 # ============================================================================
 #  MODUL 2 - SUCI RAMADANI (246270009)
 #  ANTREAN DAPUR BERBASIS PRIORITY QUEUE MANUAL (pointer head & tail)
