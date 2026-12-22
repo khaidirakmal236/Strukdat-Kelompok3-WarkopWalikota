@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+draft_*.py
+laporan_warkop_walikota.txt
+.DS_Store

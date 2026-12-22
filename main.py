@@ -1,0 +1,57 @@
+# ============================================================================
+#  PROYEK AKHIR MATA KULIAH STRUKTUR DATA (PYTHON OOP)
+#  STUDI KASUS : SISTEM KASIR & ANTREAN DAPUR "WARKOP WALIKOTA"
+#  KELOMPOK    : 3 (TIGA)
+#  VARIAN WAJIB: Circular Singly Linked List | VIP Queue > Rp 50.000 |
+#                Insertion Sort (Menu A-Z & Laporan Omzet Terbesar)
+# ----------------------------------------------------------------------------
+#  PEMBAGIAN MODUL ANGGOTA KELOMPOK (4 ORANG):
+#  [MODUL 1] Nia Nurmila       (246270003) - Katalog Menu & Stok
+#            Circular Singly Linked List  -> prefix: nia_  / class NiaXxx
+#  [MODUL 2] Suci Ramadani     (246270009) - Antrean Dapur
+#            Priority Queue VIP (head/tail) -> prefix: suci_ / class SuciXxx
+#  [MODUL 3] Aisyah Nazhifah   (246270023) - Undo Item & Riwayat Struk
+#            Stack manual + Doubly Linked List -> prefix: aisyah_ / class AisyahXxx
+#  [MODUL 4] Moh. Khaidir Akmal(246270012) - Sorting Manual & Laporan
+#            Insertion Sort + File I/O      -> prefix: khaidir_ / class KhaidirXxx
+# ----------------------------------------------------------------------------
+#  CATATAN KEPATUHAN BATASAN TEKNIS:
+#  - TIDAK ADA satu pun baris import pada file ini.
+#  - TIDAK memakai sorted() / list.sort() -> Insertion Sort ditulis manual.
+#  - TIDAK memakai dict {}, set(), collections.deque, queue.Queue, list.pop(0).
+#  - Seluruh perpindahan pointer (next, prev, top, head, tail) dirancang manual.
+# ============================================================================
+
+
+# ============================================================================
+#  MODUL 1 - NIA NURMILA (246270003)
+#  KATALOG MENU & STOK BERBASIS CIRCULAR SINGLY LINKED LIST
+#  >>> SLOT MILIK NIA - tempel class NiaNodeMenu & NiaKatalogMenu di bawah ini
+# ============================================================================
+
+
+# ============================================================================
+#  MODUL 2 - SUCI RAMADANI (246270009)
+#  ANTREAN DAPUR BERBASIS PRIORITY QUEUE MANUAL (pointer head & tail)
+#  >>> SLOT MILIK SUCI - tempel class SuciNodePesanan & SuciAntreanDapur di sini
+# ============================================================================
+
+
+# ============================================================================
+#  MODUL 3 - AISYAH NAZHIFAH (246270023)
+#  BAGIAN A: STACK UNDO (pointer top) | BAGIAN B: DLL RIWAYAT STRUK (prev & next)
+#  >>> SLOT MILIK AISYAH - tempel 4 class Aisyah... di bawah ini
+# ============================================================================
+
+
+# ============================================================================
+#  MODUL 4 - MOH. KHAIDIR AKMAL (246270012)
+#  INSERTION SORT MANUAL + REKAP LAPORAN + FILE I/O
+#  >>> SLOT MILIK KHAIDIR - tempel khaidir_format_rupiah() & KhaidirLaporanWarkop
+# ============================================================================
+
+
+# ============================================================================
+#  PROGRAM UTAMA (CLI) - MENYATUKAN 4 MODUL
+#  >>> SLOT MILIK KHAIDIR - tempel fungsi warkop_* dan pemanggilan warkop_main()
+# ============================================================================
