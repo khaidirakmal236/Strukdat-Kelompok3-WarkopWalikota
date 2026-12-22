@@ -320,6 +320,41 @@ class AisyahStackUndo:
                   " x" + str(node_jalan.aisyah_item[2]) + tanda)
             node_jalan = node_jalan.aisyah_next
 
+class AisyahNodeStruk:
+    """Node struk lunas: punya dua pointer (aisyah_prev & aisyah_next)."""
+
+    def __init__(self, nomor, pelanggan, daftar_item, total):
+        self.aisyah_nomor = nomor
+        self.aisyah_pelanggan = pelanggan
+        self.aisyah_daftar_item = daftar_item
+        self.aisyah_total = total
+        self.aisyah_prev = None
+        self.aisyah_next = None
+
+class AisyahRiwayatStruk:
+    """Doubly Linked List riwayat struk + kursor navigasi maju/mundur."""
+
+    def __init__(self):
+        self.aisyah_head = None
+        self.aisyah_tail = None
+        self.aisyah_kursor = None
+        self.aisyah_jumlah = 0
+
+    # -- menyambung struk lunas di ujung belakang (dua arah) --
+    def aisyah_tambah_struk(self, nomor, pelanggan, daftar_item, total):
+        node_baru = AisyahNodeStruk(nomor, pelanggan, daftar_item, total)
+        if self.aisyah_head is None:
+            self.aisyah_head = node_baru
+            self.aisyah_tail = node_baru
+        else:
+            node_baru.aisyah_prev = self.aisyah_tail
+            self.aisyah_tail.aisyah_next = node_baru
+            self.aisyah_tail = node_baru
+        self.aisyah_kursor = node_baru
+        self.aisyah_jumlah = self.aisyah_jumlah + 1
+        return node_baru
+
+
 # ============================================================================
 #  MODUL 4 - MOH. KHAIDIR AKMAL (246270012)
 #  INSERTION SORT MANUAL + REKAP LAPORAN + FILE I/O
