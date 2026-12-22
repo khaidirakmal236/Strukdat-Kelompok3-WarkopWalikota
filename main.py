@@ -413,11 +413,403 @@ class AisyahRiwayatStruk:
 # ============================================================================
 #  MODUL 4 - MOH. KHAIDIR AKMAL (246270012)
 #  INSERTION SORT MANUAL + REKAP LAPORAN + FILE I/O
-#  >>> SLOT MILIK KHAIDIR - tempel khaidir_format_rupiah() & KhaidirLaporanWarkop
+#  VARIAN KELOMPOK 3: Menu diurutkan Nama Alfabetis A-Z,
+#                     Laporan transaksi diurutkan dari Omzet Terbesar.
+#  Dilarang keras memakai sorted() / .sort() -> semua geseran ditulis manual.
 # ============================================================================
+
+def khaidir_format_rupiah(angka):
+    """Mengubah 15000 menjadi 'Rp 15.000' tanpa library apa pun."""
+    teks = str(int(angka))
+    hasil = ""
+    hitung = 0
+    posisi = len(teks) - 1
+    while posisi >= 0:
+        hasil = teks[posisi] + hasil
+        hitung = hitung + 1
+        if hitung % 3 == 0 and posisi > 0:
+            hasil = "." + hasil
+        posisi = posisi - 1
+    return "Rp " + hasil
+
+
+class KhaidirLaporanWarkop:
+    """Insertion Sort manual + penulisan laporan_warkop_walikota.txt."""
+
+    NAMA_FILE = "laporan_warkop_walikota.txt"
+
+    def __init__(self):
+        self.khaidir_transaksi = []     # [[nomor, pelanggan, total], ...]
+        self.khaidir_rekap_menu = []    # [[kode, nama, qty, omzet], ...]
+
+    # -- mencatat satu struk lunas ke dalam bahan laporan --
+    def khaidir_catat_transaksi(self, nomor, pelanggan, daftar_item, total):
+        self.khaidir_transaksi = self.khaidir_transaksi + [[nomor, pelanggan, total]]
+        for item in daftar_item:
+            ditemukan = False
+            indeks = 0
+            while indeks < len(self.khaidir_rekap_menu):
+                if self.khaidir_rekap_menu[indeks][0] == item[0]:
+                    self.khaidir_rekap_menu[indeks][2] = self.khaidir_rekap_menu[indeks][2] + item[2]
+                    self.khaidir_rekap_menu[indeks][3] = self.khaidir_rekap_menu[indeks][3] + item[3]
+                    ditemukan = True
+                indeks = indeks + 1
+            if ditemukan == False:
+                self.khaidir_rekap_menu = self.khaidir_rekap_menu + [[item[0], item[1], item[2], item[3]]]
+
+    # ---------------- INSERTION SORT 1: MENU NAMA A-Z (ASCENDING) -----------
+    def khaidir_insertion_sort_menu_az(self, array_node):
+        """Menggeser elemen besar ke kanan lalu menyisipkan kunci di celahnya."""
+        data = []
+        for node in array_node:
+            data = data + [node]
+
+        i = 1
+        while i < len(data):
+            kunci = data[i]
+            j = i - 1
+            # perbandingan string huruf demi huruf, bukan fungsi instan
+            while j >= 0 and self.khaidir_bandingkan_teks(data[j].nia_nama, kunci.nia_nama) > 0:
+                data[j + 1] = data[j]          # geser kanan
+                j = j - 1
+            data[j + 1] = kunci                # sisipkan di celah
+            i = i + 1
+        return data
+
+    # -- pembanding teks manual (case-insensitive) : -1 / 0 / 1 --
+    def khaidir_bandingkan_teks(self, teks_a, teks_b):
+        a = self.khaidir_ke_huruf_kecil(teks_a)
+        b = self.khaidir_ke_huruf_kecil(teks_b)
+        batas = len(a)
+        if len(b) < batas:
+            batas = len(b)
+        i = 0
+        while i < batas:
+            if ord(a[i]) < ord(b[i]):
+                return -1
+            if ord(a[i]) > ord(b[i]):
+                return 1
+            i = i + 1
+        if len(a) < len(b):
+            return -1
+        if len(a) > len(b):
+            return 1
+        return 0
+
+    def khaidir_ke_huruf_kecil(self, teks):
+        hasil = ""
+        for huruf in teks:
+            kode = ord(huruf)
+            if kode >= 65 and kode <= 90:
+                hasil = hasil + chr(kode + 32)
+            else:
+                hasil = hasil + huruf
+        return hasil
+
+    # -------- INSERTION SORT 2: TRANSAKSI OMZET TERBESAR (DESCENDING) -------
+    def khaidir_insertion_sort_omzet(self, array_data, indeks_nilai):
+        data = []
+        for baris in array_data:
+            data = data + [baris]
+
+        i = 1
+        while i < len(data):
+            kunci = data[i]
+            j = i - 1
+            # tanda '<' membuat urutan menjadi DESCENDING (terbesar di depan)
+            while j >= 0 and data[j][indeks_nilai] < kunci[indeks_nilai]:
+                data[j + 1] = data[j]
+                j = j - 1
+            data[j + 1] = kunci
+            i = i + 1
+        return data
+
+    def khaidir_hitung_total_omzet(self):
+        total = 0
+        for baris in self.khaidir_transaksi:
+            total = total + baris[2]
+        return total
+
+    # ---------------- TUTUP KASIR: REKAP LAYAR + SIMPAN FILE ----------------
+    def khaidir_tutup_kasir(self, katalog):
+        menu_terurut = self.khaidir_insertion_sort_menu_az(katalog.nia_ambil_semua_node())
+        transaksi_terurut = self.khaidir_insertion_sort_omzet(self.khaidir_transaksi, 2)
+        rekap_terurut = self.khaidir_insertion_sort_omzet(self.khaidir_rekap_menu, 3)
+        total_omzet = self.khaidir_hitung_total_omzet()
+
+        baris_laporan = []
+        baris_laporan = baris_laporan + ["=" * 64]
+        baris_laporan = baris_laporan + ["      LAPORAN PENUTUPAN KASIR - WARKOP WALIKOTA"]
+        baris_laporan = baris_laporan + ["      Kelompok 3 - Mata Kuliah Struktur Data"]
+        baris_laporan = baris_laporan + ["      Algoritma Sorting : INSERTION SORT (manual)"]
+        baris_laporan = baris_laporan + ["=" * 64]
+        baris_laporan = baris_laporan + [""]
+        baris_laporan = baris_laporan + ["A. DAFTAR MENU URUT NAMA ALFABETIS (A-Z)"]
+        baris_laporan = baris_laporan + ["-" * 64]
+        nomor = 0
+        for node in menu_terurut:
+            nomor = nomor + 1
+            baris_laporan = baris_laporan + [
+                " " + str(nomor) + ". [" + str(node.nia_kode) + "] " +
+                str(node.nia_nama).ljust(26) + " " +
+                khaidir_format_rupiah(node.nia_harga).ljust(11) +
+                " sisa stok: " + str(node.nia_stok)]
+        baris_laporan = baris_laporan + [""]
+        baris_laporan = baris_laporan + ["B. TRANSAKSI URUT OMZET TERBESAR"]
+        baris_laporan = baris_laporan + ["-" * 64]
+        if len(transaksi_terurut) == 0:
+            baris_laporan = baris_laporan + [" (belum ada transaksi hari ini)"]
+        else:
+            nomor = 0
+            for baris in transaksi_terurut:
+                nomor = nomor + 1
+                baris_laporan = baris_laporan + [
+                    " " + str(nomor) + ". Struk #" + str(baris[0]) + " - " +
+                    str(baris[1]).ljust(18) + " " + khaidir_format_rupiah(baris[2])]
+        baris_laporan = baris_laporan + [""]
+        baris_laporan = baris_laporan + ["C. REKAP MENU TERLARIS URUT OMZET TERBESAR"]
+        baris_laporan = baris_laporan + ["-" * 64]
+        if len(rekap_terurut) == 0:
+            baris_laporan = baris_laporan + [" (belum ada menu terjual)"]
+        else:
+            nomor = 0
+            for baris in rekap_terurut:
+                nomor = nomor + 1
+                baris_laporan = baris_laporan + [
+                    " " + str(nomor) + ". " + str(baris[1]).ljust(26) +
+                    " terjual " + str(baris[2]).rjust(3) + " porsi   omzet " +
+                    khaidir_format_rupiah(baris[3])]
+        baris_laporan = baris_laporan + [""]
+        baris_laporan = baris_laporan + ["-" * 64]
+        baris_laporan = baris_laporan + [" JUMLAH TRANSAKSI : " + str(len(self.khaidir_transaksi)) + " struk"]
+        baris_laporan = baris_laporan + [" TOTAL OMZET      : " + khaidir_format_rupiah(total_omzet)]
+        baris_laporan = baris_laporan + ["=" * 64]
+
+        for baris in baris_laporan:
+            print(baris)
+
+        berkas = open(KhaidirLaporanWarkop.NAMA_FILE, "w")
+        for baris in baris_laporan:
+            berkas.write(baris + "\n")
+        berkas.close()
+        print("")
+        print(" >> Laporan berhasil disimpan ke file: " + KhaidirLaporanWarkop.NAMA_FILE)
 
 
 # ============================================================================
 #  PROGRAM UTAMA (CLI) - MENYATUKAN 4 MODUL
-#  >>> SLOT MILIK KHAIDIR - tempel fungsi warkop_* dan pemanggilan warkop_main()
 # ============================================================================
+
+def warkop_data_master(katalog):
+    """Inisialisasi data master menu awal ke dalam Circular Linked List."""
+    katalog.nia_tambah_menu(104, "Kopi Susu Gula Aren", "Minuman", 15000, 10)
+    katalog.nia_tambah_menu(102, "Es Teh Tarik", "Minuman", 12000, 8)
+    katalog.nia_tambah_menu(107, "Pisang Epe Cokelat Keju", "Makanan", 18000, 5)
+    katalog.nia_tambah_menu(101, "Jalangkote (isi 3)", "Makanan", 10000, 12)
+
+
+def warkop_transaksi_baru(katalog, antrean, stack_undo, riwayat, laporan, nomor_struk):
+    """Alur kasir: input item -> Undo (Stack) -> bayar -> Queue + DLL + Laporan."""
+    print("")
+    print("=" * 72)
+    print(" TRANSAKSI BARU - STRUK #" + str(nomor_struk))
+    print("=" * 72)
+    nama_pelanggan = input(" Nama pelanggan : ").strip()
+    if nama_pelanggan == "":
+        nama_pelanggan = "Pelanggan " + str(nomor_struk)
+
+    keranjang = []
+    stack_undo.aisyah_kosongkan()
+
+    while True:
+        total_sementara = 0
+        for item in keranjang:
+            total_sementara = total_sementara + item[3]
+
+        print("")
+        print(" Keranjang saat ini (" + str(len(keranjang)) + " item) = " +
+              khaidir_format_rupiah(total_sementara))
+        for item in keranjang:
+            print("   - " + str(item[1]) + " x" + str(item[2]) +
+                  "  " + khaidir_format_rupiah(item[3]))
+        print(" Ketik KODE MENU | 'U' untuk Undo item terakhir | 'S' untuk Selesai & Bayar | 'B' Batal")
+        pilihan = input(" >> ").strip().upper()
+
+        if pilihan == "B":
+            # kembalikan seluruh stok yang sudah terpotong
+            for item in keranjang:
+                katalog.nia_kembalikan_stok(item[0], item[2])
+            stack_undo.aisyah_kosongkan()
+            print(" Transaksi dibatalkan, seluruh stok dikembalikan.")
+            return False
+
+        if pilihan == "U":
+            item_batal = stack_undo.aisyah_pop()
+            if item_batal is None:
+                print(" Stack kosong, tidak ada item yang bisa di-Undo.")
+            else:
+                katalog.nia_kembalikan_stok(item_batal[0], item_batal[2])
+                del keranjang[len(keranjang) - 1]
+                print(" UNDO: '" + str(item_batal[1]) + " x" + str(item_batal[2]) +
+                      "' dikeluarkan dari keranjang (pop dari TOP stack).")
+                print(" Stok " + str(item_batal[1]) + " dikembalikan +" + str(item_batal[2]))
+            continue
+
+        if pilihan == "S":
+            if len(keranjang) == 0:
+                print(" Keranjang masih kosong.")
+                continue
+            break
+
+        if pilihan.isdigit() == False:
+            print(" Input tidak dikenali.")
+            continue
+
+        node_menu = katalog.nia_cari_menu(int(pilihan))
+        if node_menu is None:
+            print(" Kode menu tidak ditemukan di katalog.")
+            continue
+
+        print(" Menu dipilih : " + node_menu.nia_nama +
+              " (" + khaidir_format_rupiah(node_menu.nia_harga) +
+              ", stok " + str(node_menu.nia_stok) + ")")
+        teks_qty = input(" Jumlah porsi : ").strip()
+        if teks_qty.isdigit() == False or int(teks_qty) <= 0:
+            print(" Jumlah tidak valid.")
+            continue
+        qty = int(teks_qty)
+
+        if katalog.nia_kurangi_stok(node_menu.nia_kode, qty) == False:
+            print(" Stok tidak mencukupi. Sisa stok hanya " + str(node_menu.nia_stok))
+            continue
+
+        item_baru = [node_menu.nia_kode, node_menu.nia_nama, qty, node_menu.nia_harga * qty]
+        keranjang = keranjang + [item_baru]
+        stack_undo.aisyah_push(item_baru)
+        print(" Item ditambahkan & di-PUSH ke stack. Stok real-time sekarang: " +
+              str(node_menu.nia_stok))
+
+    total_bayar = 0
+    for item in keranjang:
+        total_bayar = total_bayar + item[3]
+
+    print("")
+    print(" TOTAL BAYAR : " + khaidir_format_rupiah(total_bayar))
+    antrean.suci_enqueue(nomor_struk, nama_pelanggan, keranjang, total_bayar)
+    node_struk = riwayat.aisyah_tambah_struk(nomor_struk, nama_pelanggan, keranjang, total_bayar)
+    laporan.khaidir_catat_transaksi(nomor_struk, nama_pelanggan, keranjang, total_bayar)
+    stack_undo.aisyah_kosongkan()
+    riwayat.aisyah_cetak_struk(node_struk)
+    return True
+
+
+def warkop_menu_riwayat(riwayat):
+    if riwayat.aisyah_head is None:
+        print(" Belum ada struk lunas yang tersimpan.")
+        return
+    riwayat.aisyah_tampilkan_semua()
+    riwayat.aisyah_cetak_struk(riwayat.aisyah_kursor)
+    while True:
+        print(" [P] Prev (mundur) | [N] Next (maju) | [K] Kembali")
+        arah = input(" >> ").strip().upper()
+        if arah == "P":
+            riwayat.aisyah_cetak_struk(riwayat.aisyah_mundur())
+        elif arah == "N":
+            riwayat.aisyah_cetak_struk(riwayat.aisyah_maju())
+        elif arah == "K":
+            return
+        else:
+            print(" Pilihan tidak dikenali.")
+
+
+def warkop_main():
+    katalog = NiaKatalogMenu()
+    antrean = SuciAntreanDapur()
+    stack_undo = AisyahStackUndo()
+    riwayat = AisyahRiwayatStruk()
+    laporan = KhaidirLaporanWarkop()
+
+    warkop_data_master(katalog)
+    nomor_struk = 1
+
+    print("")
+    print("#" * 72)
+    print("#  SISTEM KASIR & ANTREAN DAPUR - WARKOP WALIKOTA                      #")
+    print("#  Kelompok 3 | Struktur Data | Circular SLL - VIP Queue - Insertion   #")
+    print("#" * 72)
+
+    while True:
+        print("")
+        print("-" * 72)
+        print(" MENU UTAMA")
+        print(" 1. Tampilkan Katalog Menu          (Modul 1 - Nia)")
+        print(" 2. Transaksi Baru / Kasir          (Modul 1+3A - Nia & Aisyah)")
+        print(" 3. Lihat Antrean Dapur             (Modul 2 - Suci)")
+        print(" 4. Proses Pesanan Dapur (Dequeue)  (Modul 2 - Suci)")
+        print(" 5. Riwayat Struk Maju/Mundur       (Modul 3B - Aisyah)")
+        print(" 6. Urutkan Menu Nama A-Z           (Modul 4 - Khaidir)")
+        print(" 7. TUTUP KASIR & Simpan Laporan    (Modul 4 - Khaidir)")
+        print(" 0. Keluar Program")
+        print("-" * 72)
+        pilihan = input(" Pilih menu : ").strip()
+
+        if pilihan == "1":
+            katalog.nia_tampilkan_katalog()
+
+        elif pilihan == "2":
+            berhasil = warkop_transaksi_baru(katalog, antrean, stack_undo,
+                                             riwayat, laporan, nomor_struk)
+            if berhasil:
+                nomor_struk = nomor_struk + 1
+
+        elif pilihan == "3":
+            antrean.suci_tampilkan_antrean()
+
+        elif pilihan == "4":
+            if antrean.suci_antrean_kosong():
+                print(" Antrean dapur kosong.")
+            else:
+                intip = antrean.suci_peek()
+                print(" PEEK: pesanan terdepan -> Struk #" + str(intip.suci_nomor) +
+                      " (" + intip.suci_pelanggan + ")")
+                selesai = antrean.suci_dequeue()
+                print(" DEQUEUE: pesanan Struk #" + str(selesai.suci_nomor) + " milik " +
+                      selesai.suci_pelanggan + " SELESAI dimasak.")
+                print(" Pointer head bergeser ke antrean berikutnya.")
+                antrean.suci_tampilkan_antrean()
+
+        elif pilihan == "5":
+            warkop_menu_riwayat(riwayat)
+
+        elif pilihan == "6":
+            terurut = laporan.khaidir_insertion_sort_menu_az(katalog.nia_ambil_semua_node())
+            print("")
+            print("=" * 72)
+            print(" HASIL INSERTION SORT - MENU URUT NAMA ALFABETIS (A-Z)")
+            print("=" * 72)
+            nomor = 0
+            for node in terurut:
+                nomor = nomor + 1
+                print(" " + str(nomor) + ". [" + str(node.nia_kode) + "] " +
+                      str(node.nia_nama).ljust(26) + " " +
+                      khaidir_format_rupiah(node.nia_harga).ljust(11) +
+                      " stok " + str(node.nia_stok))
+            print("=" * 72)
+            print(" Catatan: urutan node asli di Linked List TIDAK diubah,")
+            print(" sorting bekerja pada array sementara hasil traversal.")
+
+        elif pilihan == "7":
+            laporan.khaidir_tutup_kasir(katalog)
+            print("")
+            print(" Kasir ditutup. Terima kasih.")
+            break
+
+        elif pilihan == "0":
+            print(" Program selesai. Sampai jumpa.")
+            break
+
+        else:
+            print(" Pilihan tidak tersedia.")
+
+
+warkop_main()
