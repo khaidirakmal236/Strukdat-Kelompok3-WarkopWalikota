@@ -261,7 +261,64 @@ class SuciAntreanDapur:
 #  BAGIAN A: STACK UNDO (pointer top) | BAGIAN B: DLL RIWAYAT STRUK (prev & next)
 #  >>> SLOT MILIK AISYAH - tempel 4 class Aisyah... di bawah ini
 # ============================================================================
+class AisyahNodeStack:
+    """Node stack: menyimpan satu item keranjang yang baru diinput kasir."""
 
+    def __init__(self, item):
+        self.aisyah_item = item          # [kode, nama, qty, subtotal]
+        self.aisyah_next = None          # menunjuk node di bawahnya
+
+
+class AisyahStackUndo:
+    """Stack manual LIFO dengan satu pointer aisyah_top."""
+
+    def __init__(self):
+        self.aisyah_top = None
+        self.aisyah_tinggi = 0
+
+    # -- PUSH: node baru menjadi top, menunjuk top lama --
+    def aisyah_push(self, item):
+        node_baru = AisyahNodeStack(item)
+        node_baru.aisyah_next = self.aisyah_top
+        self.aisyah_top = node_baru
+        self.aisyah_tinggi = self.aisyah_tinggi + 1
+
+    # -- POP: mengangkat top lalu menurunkan pointer ke node di bawahnya --
+    def aisyah_pop(self):
+        if self.aisyah_top is None:
+            return None
+        node_angkat = self.aisyah_top
+        self.aisyah_top = self.aisyah_top.aisyah_next
+        node_angkat.aisyah_next = None
+        self.aisyah_tinggi = self.aisyah_tinggi - 1
+        return node_angkat.aisyah_item
+
+    def aisyah_lihat_top(self):
+        if self.aisyah_top is None:
+            return None
+        return self.aisyah_top.aisyah_item
+
+    def aisyah_stack_kosong(self):
+        return self.aisyah_top is None
+
+    def aisyah_kosongkan(self):
+        while self.aisyah_top is not None:
+            self.aisyah_pop()
+
+    def aisyah_tampilkan_stack(self):
+        print("")
+        print(" ISI STACK UNDO (dari TOP ke bawah):")
+        if self.aisyah_top is None:
+            print("  (stack kosong)")
+            return
+        node_jalan = self.aisyah_top
+        nomor = 0
+        while node_jalan is not None:
+            nomor = nomor + 1
+            tanda = "  <== TOP" if node_jalan == self.aisyah_top else ""
+            print("  " + str(nomor) + ". " + str(node_jalan.aisyah_item[1]) +
+                  " x" + str(node_jalan.aisyah_item[2]) + tanda)
+            node_jalan = node_jalan.aisyah_next
 
 # ============================================================================
 #  MODUL 4 - MOH. KHAIDIR AKMAL (246270012)
