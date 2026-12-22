@@ -156,6 +156,27 @@ def nia_cari_menu(self, kode):
 #  ANTREAN DAPUR BERBASIS PRIORITY QUEUE MANUAL (pointer head & tail)
 #  >>> SLOT MILIK SUCI - tempel class SuciNodePesanan & SuciAntreanDapur di sini
 # ============================================================================
+class SuciNodePesanan:
+    """Node antrean dapur: membawa satu struk pesanan menuju dapur."""
+
+    def __init__(self, nomor, pelanggan, daftar_item, total, status_vip):
+        self.suci_nomor = nomor
+        self.suci_pelanggan = pelanggan
+        self.suci_daftar_item = daftar_item     # [[kode, nama, qty, subtotal], ...]
+        self.suci_total = total
+        self.suci_vip = status_vip
+        self.suci_next = None                   # pointer ke antrean berikutnya
+
+
+class SuciAntreanDapur:
+    """Queue manual dua pointer: suci_head (dilayani) & suci_tail (paling akhir)."""
+
+    AMBANG_VIP = 50000      # varian Kelompok 3: belanja > Rp 50.000 = VIP
+
+    def __init__(self):
+        self.suci_head = None
+        self.suci_tail = None
+        self.suci_panjang = 0
 
 
 # ============================================================================
