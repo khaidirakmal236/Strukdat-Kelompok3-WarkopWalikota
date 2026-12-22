@@ -29,6 +29,16 @@
 #  >>> SLOT MILIK NIA - tempel class NiaNodeMenu & NiaKatalogMenu di bawah ini
 # ============================================================================
 
+class NiaNodeMenu:
+    """Node tunggal penyimpan satu data menu. Hanya punya pointer nia_next."""
+
+    def __init__(self, kode, nama, kategori, harga, stok):
+        self.nia_kode = kode
+        self.nia_nama = nama
+        self.nia_kategori = kategori
+        self.nia_harga = harga
+        self.nia_stok = stok
+        self.nia_next = None      # pointer ke node berikutnya (melingkar)
 
 # ============================================================================
 #  MODUL 2 - SUCI RAMADANI (246270009)
