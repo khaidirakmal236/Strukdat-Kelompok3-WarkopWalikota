@@ -179,6 +179,32 @@ class SuciAntreanDapur:
         self.suci_panjang = 0
 
 
+        
+    def suci_enqueue(self, nomor, pelanggan, daftar_item, total):
+            status_vip = total > SuciAntreanDapur.AMBANG_VIP
+            node_baru = SuciNodePesanan(nomor, pelanggan, daftar_item, total, status_vip)
+    
+            if self.suci_head is None:
+                self.suci_head = node_baru
+                self.suci_tail = node_baru
+            elif status_vip:
+                node_baru.suci_next = self.suci_head     # potong barisan
+                self.suci_head = node_baru
+            else:
+                self.suci_tail.suci_next = node_baru
+                self.suci_tail = node_baru
+    
+            self.suci_panjang = self.suci_panjang + 1
+    
+            if status_vip:
+                print(" >> JALUR VIP : belanja " + khaidir_format_rupiah(total) +
+                      " > " + khaidir_format_rupiah(SuciAntreanDapur.AMBANG_VIP) +
+                      ", pesanan " + pelanggan + " masuk antrean PALING DEPAN.")
+            else:
+                print(" >> JALUR REGULER : pesanan " + pelanggan +
+                      " masuk di belakang (tail).")
+            return node_baru
+
 # ============================================================================
 #  MODUL 3 - AISYAH NAZHIFAH (246270023)
 #  BAGIAN A: STACK UNDO (pointer top) | BAGIAN B: DLL RIWAYAT STRUK (prev & next)
