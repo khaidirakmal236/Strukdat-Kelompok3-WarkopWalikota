@@ -179,7 +179,7 @@ class SuciAntreanDapur:
         self.suci_panjang = 0
 
 
-        
+
     def suci_enqueue(self, nomor, pelanggan, daftar_item, total):
             status_vip = total > SuciAntreanDapur.AMBANG_VIP
             node_baru = SuciNodePesanan(nomor, pelanggan, daftar_item, total, status_vip)
@@ -204,6 +204,57 @@ class SuciAntreanDapur:
                 print(" >> JALUR REGULER : pesanan " + pelanggan +
                       " masuk di belakang (tail).")
             return node_baru
+
+
+    def suci_dequeue(self):
+            if self.suci_head is None:
+                return None
+            node_dilayani = self.suci_head
+            self.suci_head = self.suci_head.suci_next
+            if self.suci_head is None:
+                self.suci_tail = None                    # antrean habis
+            node_dilayani.suci_next = None
+            self.suci_panjang = self.suci_panjang - 1
+            return node_dilayani
+    
+        # -- PEEK: mengintip antrean terdepan tanpa mengeluarkannya --
+    def suci_peek(self):
+            return self.suci_head
+    
+    def suci_antrean_kosong(self):
+            return self.suci_head is None
+    
+        # -- menampilkan isi antrean dari head sampai tail --
+    def suci_tampilkan_antrean(self):
+            print("")
+            print("=" * 72)
+            print(" ANTREAN DAPUR WARKOP WALIKOTA (FIFO + JALUR VIP)")
+            print("=" * 72)
+            if self.suci_head is None:
+                print(" (dapur kosong, tidak ada pesanan menunggu)")
+                print("=" * 72)
+                return
+    
+            urutan = 0
+            node_jalan = self.suci_head
+            while node_jalan is not None:
+                urutan = urutan + 1
+                label = "VIP" if node_jalan.suci_vip else "REG"
+                posisi = ""
+                if node_jalan == self.suci_head:
+                    posisi = "  <== HEAD (sedang dimasak)"
+                if node_jalan == self.suci_tail:
+                    posisi = posisi + "  <== TAIL"
+                print(" " + str(urutan) + ". [" + label + "] Struk #" +
+                      str(node_jalan.suci_nomor) + " - " + node_jalan.suci_pelanggan +
+                      " - " + khaidir_format_rupiah(node_jalan.suci_total) + posisi)
+                for item in node_jalan.suci_daftar_item:
+                    print("        - " + str(item[1]) + " x" + str(item[2]))
+                node_jalan = node_jalan.suci_next
+            print("-" * 72)
+            print(" Panjang antrean : " + str(self.suci_panjang) + " pesanan")
+            print("=" * 72)
+    
 
 # ============================================================================
 #  MODUL 3 - AISYAH NAZHIFAH (246270023)
