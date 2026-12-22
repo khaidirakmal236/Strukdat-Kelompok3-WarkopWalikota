@@ -354,6 +354,61 @@ class AisyahRiwayatStruk:
         self.aisyah_jumlah = self.aisyah_jumlah + 1
         return node_baru
 
+    def aisyah_mundur(self):
+            if self.aisyah_kursor is None:
+                return None
+            if self.aisyah_kursor.aisyah_prev is None:
+                print(" (sudah di struk paling awal, pointer prev = None)")
+                return self.aisyah_kursor
+            self.aisyah_kursor = self.aisyah_kursor.aisyah_prev
+            return self.aisyah_kursor
+    
+        # -- navigasi maju mengikuti pointer next --
+        def aisyah_maju(self):
+            if self.aisyah_kursor is None:
+                return None
+            if self.aisyah_kursor.aisyah_next is None:
+                print(" (sudah di struk paling akhir, pointer next = None)")
+                return self.aisyah_kursor
+            self.aisyah_kursor = self.aisyah_kursor.aisyah_next
+            return self.aisyah_kursor
+    
+        def aisyah_cetak_struk(self, node_struk):
+            print("")
+            print("+" + "-" * 44 + "+")
+            print("|        WARKOP WALIKOTA - STRUK LUNAS       |")
+            print("+" + "-" * 44 + "+")
+            if node_struk is None:
+                print("| (belum ada struk tersimpan)                |")
+                print("+" + "-" * 44 + "+")
+                return
+            print(" No. Struk  : #" + str(node_struk.aisyah_nomor))
+            print(" Pelanggan  : " + str(node_struk.aisyah_pelanggan))
+            print(" " + "-" * 44)
+            for item in node_struk.aisyah_daftar_item:
+                print(" " + str(item[1]).ljust(24) + " x" + str(item[2]).ljust(3) +
+                      " " + khaidir_format_rupiah(item[3]))
+            print(" " + "-" * 44)
+            print(" TOTAL      : " + khaidir_format_rupiah(node_struk.aisyah_total))
+            penanda_prev = "None" if node_struk.aisyah_prev is None else ("#" + str(node_struk.aisyah_prev.aisyah_nomor))
+            penanda_next = "None" if node_struk.aisyah_next is None else ("#" + str(node_struk.aisyah_next.aisyah_nomor))
+            print(" prev -> " + penanda_prev + "   |   next -> " + penanda_next)
+            print("+" + "-" * 44 + "+")
+    
+        def aisyah_tampilkan_semua(self):
+            print("")
+            print(" RANTAI RIWAYAT STRUK (head -> tail):")
+            if self.aisyah_head is None:
+                print("  (belum ada struk)")
+                return
+            teks = "  None <-> "
+            node_jalan = self.aisyah_head
+            while node_jalan is not None:
+                teks = teks + "#" + str(node_jalan.aisyah_nomor) + " <-> "
+                node_jalan = node_jalan.aisyah_next
+            print(teks + "None")
+    
+
 
 # ============================================================================
 #  MODUL 4 - MOH. KHAIDIR AKMAL (246270012)
